@@ -1,7 +1,7 @@
 context:
   component_name: transport
   repo_name: gz-${{ component_name }}
-  version: "15.2.0"
+  version: "15.2.1"
   major_version: 15
   name: ${{ repo_name }}
   component_version: ${{ component_name }}${{ major_version }}
@@ -14,7 +14,7 @@ recipe:
 
 source:
   - url: https://github.com/gazebosim/${{ repo_name }}/archive/${{ repo_name }}${{ major_version }}_${{ version }}.tar.gz
-    sha256: 060183e1fdf71d1393a8a4672522e17d3720c516450f79f6177f25a801661d03
+    sha256: a39a69e6a35113b9b7017507101e2729635829fb004dcbbc17cdbcb3777d9777
     patches:
       - patches/0001-gtest-vendor-link-threads.patch
 
