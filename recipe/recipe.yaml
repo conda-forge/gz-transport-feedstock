@@ -1,7 +1,7 @@
 context:
   component_name: transport
   repo_name: gz-${{ component_name }}
-  version: 14.1.0
+  version: 14.4.1
   major_version: 14
   name: ${{ repo_name }}${{ major_version }}
   component_version: ${{ component_name }}${{ major_version }}
@@ -14,13 +14,10 @@ recipe:
 
 source:
   - url: https://github.com/gazebosim/${{ repo_name }}/archive/${{ repo_name }}${{ major_version }}_${{ version }}.tar.gz
-    sha256: 3993d6272eb0c5a2ec94807b18ae02091b8a1b1723a345a83332de3677baff9a
-    patches:
-      - fixprotobuf30.patch
-      - patches/0001-python-cmake-use-development-module-component.patch
+    sha256: 7a90a9b587e2773b4ec09cb2bb7df2fa178aabfded8b1782aaa0ed88bbc45bcb
 
 build:
-  number: 11
+  number: 0
 
 outputs:
   - package:
@@ -47,7 +44,7 @@ outputs:
         - ${{ stdlib("c") }}
         - ninja
         - cmake
-        - pkg-config
+        - pkgconf
         - if: build_platform != target_platform
           then:
             - python ${{ python_min }}.*
@@ -104,7 +101,7 @@ outputs:
         - ${{ compiler('cxx') }}
         - ninja
         - cmake
-        - pkg-config
+        - pkgconf
         - if: build_platform != target_platform
           then:
             - python
